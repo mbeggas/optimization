@@ -251,237 +251,141 @@ to justify your answer.
 What limitation of damped Newton does this reveal, and why does it motivate **Hessian modification**?
 **Aim:** Understand why a full Newton step may fail even when the Newton direction is a descent direction, and how line search repairs the **step length without changing the direction**.
 
+## Exercise 06 — Hessian Modification in 2D
 
-
-## Exercise 06 — When Damping Is Not Enough: Hessian Modification
-
-**Aim:** Understand how an indefinite Hessian can make the Newton direction point uphill, and how adding $\lambda I$ repairs the local quadratic model.
-
-At some iteration $x_k$, suppose the gradient and Hessian are
-
-$$
-
-g=
-\begin{pmatrix}
-1\\
--2
-\end{pmatrix},
-\qquad
-H=
-\begin{pmatrix}
-0&2\\
-2&0
-\end{pmatrix}.
-
-$$
-
-### Part A — Diagnose the Newton direction
-
-1. Verify that $H$ is symmetric.
-
-2. Find the eigenvalues and normalized eigenvectors of $H$.
-
-3. Is $H$
-
-- positive definite,
-- negative definite,
-- or indefinite?
-
-Give both an algebraic and geometric interpretation.
-
-4. Solve the ordinary Newton system
-
-$$
-
-Hp_N=-g.
-
-$$
-
-5. Compute
-
-$$
-
-g^Tp_N.
-
-$$
-
-Is the Newton direction a descent direction?
-
-6. Explain in the eigenbasis why one component of the Newton step has the wrong orientation.
-
----
-
-### Part B — Why damping cannot solve this problem
-
-Suppose we try
-
-$$
-
-x_{k+1}=x_k+\alpha p_N,
-\qquad
-\alpha>0.
-
-$$
-
-7. Using the first-order approximation
-
-$$
-
-f(x_k+\alpha p_N)
-\approx
-f(x_k)+\alpha g^Tp_N,
-
-$$
-
-explain what happens for sufficiently small positive $\alpha$.
-
-8. Why can Armijo backtracking not repair the Newton direction simply by repeatedly decreasing $\alpha$?
-
-9. State clearly the distinction:
-
-$$
-
-\boxed{\text{line search modifies the step length}}
-
-$$
-
-whereas
-
-$$
-
-\boxed{\text{Hessian modification changes the direction itself.}}
-
-$$
-
----
-
-### Part C — Modify the Hessian
+**Aim:** Understand why ordinary Newton can fail far from the minimizer when the local Hessian is indefinite, and how Hessian modification repairs the local quadratic model and the search direction.
 
 Consider
 
-$$
+```math
+f(x,y)=\frac14x^4-\frac12x^2+\frac12x+\frac12y^2,
+```
 
-\widetilde H(\lambda)=H+\lambda I.
+with starting point
 
-$$
+```math
+x_0=\begin{pmatrix}0.3\\ 1\end{pmatrix}.
+```
 
-10. Show that the eigenvectors of $H$ are unchanged and that the eigenvalues become
+The gradient is
 
-$$
+```math
+\nabla f(x,y)=\begin{pmatrix}x^3-x+\frac12\\ y\end{pmatrix},
+```
 
-2+\lambda,
+and the Hessian is
+
+```math
+H(x,y)=\begin{pmatrix}3x^2-1 & 0\\ 0 & 1\end{pmatrix}.
+```
+
+The unique minimizer is approximately
+
+```math
+x^*\approx\begin{pmatrix}-1.1915\\ 0\end{pmatrix}.
+```
+
+At the starting point,
+
+```math
+g_0=\begin{pmatrix}0.227\\ 1\end{pmatrix},
 \qquad
--2+\lambda.
-
-$$
-
-11. Determine the condition on $\lambda$ such that
-
-$$
-
-H+\lambda I\succ0.
-
-$$
-
-12. What happens at exactly
-
-$$
-
-\lambda=2?
-
-$$
-
-Why is choosing the shift exactly at the threshold a bad idea?
+H_0=\begin{pmatrix}-0.73 & 0\\ 0 & 1\end{pmatrix}.
+```
 
 ---
 
-### Part D — Modified Newton directions
+### Part A — Ordinary Newton and the local curvature problem
 
-For each of the following values,
+1. Using the eigenvalues of $H_0$, determine whether the local quadratic model is convex or indefinite. Interpret the curvature in the $x$- and $y$-directions.
+2. Solve the ordinary Newton system
 
-$$
+   ```math
+   H_0p_N=-g_0
+   ```
 
-\lambda=2.1,\qquad
-\lambda=3,\qquad
-\lambda=10,
-
-$$
-
-solve
-
-$$
-
-(H+\lambda I)p(\lambda)=-g.
-
-$$
-
-For each value:
-
-13. Compute $p(\lambda)$.
-
-14. Compute
-
-$$
-
-g^Tp(\lambda).
-
-$$
-
-Verify that the direction is now a descent direction.
-
-15. Compute $\|p(\lambda)\|_2$.
-
-What happens to the step length as $\lambda$ increases?
-
-16. Explain why the step for $\lambda=2.1$ can be very large even though the modified Hessian is already positive definite.
-
-Relate this to the eigenvalue
-
-$$
-
--2+\lambda.
-
-$$
+   and compare the $x$-component of $p_N$ with the position of the minimizer $x^*$.
+3. Using the provided level-set plot, explain why the Newton direction is geometrically suspicious and relate this behavior to the negative curvature in the $x$-direction.
 
 ---
 
-### Part E — Transition toward gradient descent
+### Part B — Determine the Hessian modification
 
-17. Show algebraically that
+We modify the Hessian by
 
-$$
+```math
+\widetilde H_0=H_0+\lambda I.
+```
 
-p(\lambda)
-=
--(H+\lambda I)^{-1}g
+1. Write the eigenvalues of $\widetilde H_0$ and determine the condition on $\lambda$ such that
 
-$$
+   ```math
+   \widetilde H_0\succeq 0.
+   ```
 
-satisfies
+   What happens if $\lambda$ is chosen exactly at the smallest admissible value?
 
-$$
+2. Deduce the condition on $\lambda$ such that
 
-p(\lambda)
-\approx
--\frac1\lambda g
+   ```math
+   \widetilde H_0\succ 0.
+   ```
 
-$$
+   Express the result using
 
-when $\lambda$ is very large.
+   ```math
+   \lambda>-\lambda_{\min}(H_0).
+   ```
 
-18. Compare the direction obtained for $\lambda=10$ with the negative-gradient direction $-g$.
-
-### Conceptual question
-
-Explain the three simultaneous effects of increasing $\lambda$:
-
-1. negative curvature is shifted toward positive curvature;
-2. the direction moves toward the negative gradient;
-3. the step becomes shorter.
-
-Why can $\lambda$ therefore be interpreted as a parameter controlling **how much we trust the Hessian**?
+3. Choose the simple admissible value $\lambda=1$, compute $H_0+I$, and explain how the two directional curvatures have changed.
 
 ---
+
+### Part C — Modified Newton direction
+
+1. Using $\lambda=1$, solve
+
+   ```math
+   (H_0+I)p_M=-g_0.
+   ```
+
+2. Compare the ordinary Newton direction $p_N$ and the modified Newton direction $p_M$:
+   - compare the signs of their $x$-components;
+   - determine which one points toward the minimizer.
+3. Compute
+
+   ```math
+   g_0^Tp_M
+   ```
+
+   and verify that
+
+   ```math
+   g_0^Tp_M<0.
+   ```
+
+   Explain what this tells us about the modified Newton direction.
+
+---
+
+### Part D — Hessian modification versus damping
+
+1. Compare
+
+   ```math
+   (H_k+\lambda I)p_k=-g_k
+   ```
+
+   with
+
+   ```math
+   x_{k+1}=x_k+\alpha p_k.
+   ```
+
+   Explain the different roles of $\lambda$ and $\alpha$.
+
+2. Which parameter changes the local curvature model and can therefore change the search direction? Which parameter changes only how far we move along an already chosen direction?
+3. Explain why damping alone cannot repair a Newton direction generated by an indefinite Hessian.
 
 ## Exercise 07 — Robust Newton: Hessian Modification + Line Search
 
@@ -713,4 +617,6 @@ $$
 
 $$
 
-and therefore recover ordinary Newton's fast local convergence.
+and therefore recover ordinary Newton's fast local convergence.....
+
+
