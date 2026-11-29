@@ -258,7 +258,7 @@ What limitation of damped Newton does this reveal, and why does it motivate **He
 Consider
 
 ```math
-f(x,y)=\frac14x^4-\frac12x^2+\frac12x+\frac12y^2,
+f(x,y)=\frac{1}{4}x^4-\frac{1}{2}x^2+\frac{1}{2}x+\frac{1}{2}y^2,
 ```
 
 with starting point
