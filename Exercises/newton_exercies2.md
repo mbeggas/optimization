@@ -300,9 +300,9 @@ H_0=\begin{pmatrix}-0.73 & 0\\ 0 & 1\end{pmatrix}.
 1. Using the eigenvalues of $H_0$, determine whether the local quadratic model is convex or indefinite. Interpret the curvature in the $x$- and $y$-directions.
 2. Solve the ordinary Newton system
 
-   ```math
-   H_0p_N=-g_0
-   ```
+```math
+H_0p_N=-g_0
+```
 
    and compare the $x$-component of $p_N$ with the position of the minimizer $x^*$.
 3. Using the provided level-set plot, explain why the Newton direction is geometrically suspicious and relate this behavior to the negative curvature in the $x$-direction.
@@ -319,23 +319,23 @@ We modify the Hessian by
 
 1. Write the eigenvalues of $\widetilde H_0$ and determine the condition on $\lambda$ such that
 
-   ```math
-   \widetilde H_0\succeq 0.
-   ```
+```math
+\widetilde H_0\succeq 0.
+```
 
    What happens if $\lambda$ is chosen exactly at the smallest admissible value?
 
 2. Deduce the condition on $\lambda$ such that
 
-   ```math
-   \widetilde H_0\succ 0.
-   ```
+```math
+\widetilde H_0\succ 0.
+```
 
    Express the result using
 
-   ```math
-   \lambda>-\lambda_{\min}(H_0).
-   ```
+```math
+\lambda>-\lambda_{\min}(H_0).
+```
 
 3. Choose the simple admissible value $\lambda=1$, compute $H_0+I$, and explain how the two directional curvatures have changed.
 
@@ -345,24 +345,24 @@ We modify the Hessian by
 
 1. Using $\lambda=1$, solve
 
-   ```math
-   (H_0+I)p_M=-g_0.
-   ```
+```math
+(H_0+I)p_M=-g_0.
+```
 
 2. Compare the ordinary Newton direction $p_N$ and the modified Newton direction $p_M$:
    - compare the signs of their $x$-components;
    - determine which one points toward the minimizer.
 3. Compute
 
-   ```math
-   g_0^Tp_M
-   ```
+```math
+g_0^Tp_M
+```
 
    and verify that
 
-   ```math
-   g_0^Tp_M<0.
-   ```
+```math
+g_0^Tp_M<0.
+```
 
    Explain what this tells us about the modified Newton direction.
 
@@ -372,15 +372,15 @@ We modify the Hessian by
 
 1. Compare
 
-   ```math
-   (H_k+\lambda I)p_k=-g_k
-   ```
+```math
+(H_k+\lambda I)p_k=-g_k
+```
 
    with
 
-   ```math
-   x_{k+1}=x_k+\alpha p_k.
-   ```
+```math
+x_{k+1}=x_k+\alpha p_k.
+```
 
    Explain the different roles of $\lambda$ and $\alpha$.
 
