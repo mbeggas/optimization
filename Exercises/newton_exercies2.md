@@ -556,19 +556,19 @@ f\left(x_0+\frac12p_M\right)=1.125.
 
    For $\alpha=1$,
 
-   ```math
-   f(x_0+\alpha p_M)=5.5176,
-   \qquad
-   	ext{Armijo right-hand side}=2.92128.
-   ```
+```math
+f(x_0+\alpha p_M)=5.5176,
+\qquad
+ext{Armijo right-hand side}=2.92128.
+```
 
-   For $\alpha=\frac12$,
+For $\alpha=\frac12$,
 
-   ```math
-   f(x_0+\alpha p_M)=1.125,
-   \qquad
-   	ext{Armijo right-hand side}=2.92144.
-   ```
+```math
+f(x_0+\alpha p_M)=1.125,
+\qquad
+ext{Armijo right-hand side}=2.92144.
+```
 
    Decide which step is rejected and which is accepted.
 
