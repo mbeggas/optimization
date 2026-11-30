@@ -12,15 +12,15 @@
 
 Consider the nonlinear system
 
-$$
+```math
 F(x,y)=\begin{pmatrix}x^2+y^2-4\\\\xy-1\end{pmatrix}=\begin{pmatrix}0\\\\0\end{pmatrix}.
-$$
+```
 
 Starting from
 
-$$
+```math
 \mathbf{x}_0=\begin{pmatrix}2\\\\0.8\end{pmatrix},
-$$
+```
 
 answer the following questions.
 
@@ -41,17 +41,17 @@ answer the following questions.
 
 Consider the quadratic objective
 
-$$
+```math
 f(\mathbf{x})=\frac12\mathbf{x}^TA\mathbf{x},
 \qquad
 A=\begin{pmatrix}5&4\\\\4&5\end{pmatrix},
-$$
+```
 
 with starting point
 
-$$
+```math
 \mathbf{x}_0=\begin{pmatrix}1\\\\0\end{pmatrix}.
-$$
+```
 
 ### Part A — Directional curvature and positive definiteness
 
@@ -59,15 +59,15 @@ $$
 
 2. Consider an arbitrary nonzero direction $d=(a,b)^T$ and the one-dimensional restriction
 
-$$
+```math
 \phi(t)=f(\mathbf{x}+td).
-$$
+```
 
 Show that
 
-$$
+```math
 \phi''(0)=d^TAd.
-$$
+```
 
    Explain the geometric meaning of this quantity.
 
@@ -100,9 +100,9 @@ $$
 
 Consider the quadratic function
 
-$$
+```math
 f(x,y)=\frac12(20x^2+2y^2),
-$$
+```
 
 with $x_0=(1,1)^T$. Gradient descent uses a constant learning rate $\alpha=0.09$.
 
@@ -123,14 +123,14 @@ with $x_0=(1,1)^T$. Gradient descent uses a constant learning rate $\alpha=0.09$
 
 Consider
 
-$$
+```math
 \begin{aligned}
 f_1(x,y)&=x^2+y^2,\\\\
 f_2(x,y)&=-x^2-y^2,\\\\
 f_3(x,y)&=x^2-y^2,\\\\
 f_4(x,y)&=x^2+y^4.
 \end{aligned}
-$$
+```
 
 1. Find all stationary points of the four functions.
 2. Compute the Hessian at each stationary point.
