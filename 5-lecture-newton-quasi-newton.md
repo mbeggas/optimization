@@ -1835,7 +1835,7 @@ $$
 
 ---
 
-#### E. Modified Newton as a Transition Between Newton and Gradient Descent
+<!-- #### E. Modified Newton as a Transition Between Newton and Gradient Descent
 
 Recall that
 
@@ -1857,8 +1857,8 @@ $$
 Geometrically, Newton's method changes the orientation of the gradient because it scales its components differently (anisotropic curvature). As $\lambda$ increases, the relative differences between the modified eigenvalues decrease and the curvature becomes increasingly isotropic (e.g., for $\mu_1 = 1$ and $\mu_2 = 100$, setting $\lambda = 9999$ yields modified curvatures $10000$ and $10099$, a ratio of $1.01$). When all curvatures become approximately equal, the Hessian correction no longer changes the orientation of the gradient.
 
 ---
-
-#### F. How $\lambda$ Controls the Step Length
+ -->
+<!-- #### F. How $\lambda$ Controls the Step Length
 
 Since the eigenvectors form an orthonormal basis, the Euclidean norm is preserved under the change of basis ($\|Qz\|^2 = \|z\|^2$). Therefore,
 
@@ -1897,7 +1897,7 @@ What it does to the bad modes:
 
 - **Negative curvature mode** ($\lambda_i<0$): with $\lambda>\lvert\lambda_i\rvert$ the denominator becomes positive and the step now *descends* along it instead of climbing.
 - **Near-zero mode** ($\lambda_i\approx0$): division by $\lambda_i$ is replaced by division by $\approx\lambda$, taming the huge step. -->
-
+ -->
 ### 10.3 Geometric reading: a bowl added to the model
 
 The modified step solves
@@ -1908,7 +1908,7 @@ The shift adds a bowl centred at $x_k$ that **penalizes long steps** and turns a
 
 **What to look at.** $f=x^4/4-x^2/2$ at $x_k=0.3$. The red model opens downward ($f''=-0.73$), so Newton (red triangle) jumps to $x=-0.074$, **toward the local maximum**. The blue curve is the model plus $\tfrac\lambda2p^2$ with $\lambda=1.5$. It opens upward, its vertex is at $x=0.655$, and the step goes **toward the minimizer** $x=1$.
 
-### 10.4 Five worked examples
+<!-- ### 10.4 Five worked examples
 
 All values come from the notebook (Part III §10).
 
@@ -1969,8 +1969,8 @@ With $\lambda=1$ the step is $-0.92$ and $f$ drops from $3.162$ to $2.308$. The 
 ![p of lambda](figures/fig09_p_of_lambda.png)
 
 **What to look at.** Left (E1): the direction of $p(\lambda)$ on the unit circle sweeps from the Newton direction at $\lambda=0$ to $-g$ (star) as $\lambda\to\infty$. Middle (E3): $\lVert p(\lambda)\rVert$ is decreasing and blows up as $\lambda\downarrow1=-\lambda_{\min}$. Right (E2): $g^Tp$ is positive for $\lambda<2$ and negative for $\lambda>2$.
-
-### 10.5 How to choose the modification in practice
+ -->
+<!-- ### 10.5 How to choose the modification in practice
 
 1. **Eigenvalue modification** (expensive, instructive). Compute $H=V\Lambda V^T$ and replace each $\lambda_i$ by $\lvert\lambda_i\rvert$ or $\max(\lambda_i,\delta)$.
 2. **Diagonal shift** $H+\lambda I$ — the simplest, used throughout this lecture.
@@ -2021,7 +2021,7 @@ $f(x,y)=(x^2-1)^2+y^2$ has minimizers $(\pm1,0)$ and a saddle at the origin. Sta
 2. *Why does $\lambda\to\infty$ give gradient descent?* $(H+\lambda I)^{-1}\approx\lambda^{-1}I$, so $p\approx-g/\lambda$.
 3. *Why not just use $\lvert H\rvert$ (take absolute values of eigenvalues)?* It works (first row of the table in §10.5), but needs an eigendecomposition ($O(n^3)$ and more than Cholesky), and it changes *every* mode's scale, not only the bad ones.
 </details>
-
+ -->
 ## 11. Trust-region methods
 
 **Goal.** Choose the step length and the direction **together**, from an explicit measure of how reliable the model is.
