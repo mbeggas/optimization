@@ -1,14 +1,67 @@
-# LECTURE NOTES: OPTIMIZATION METHODS
+# Optimization Methods
 
-[Lecture 01:](./1-reminder-gradient-hassein.md) Reminder: derivative, second derivative, gradient, and Hessian
+Lecture notes and exercises for the Optimization course.
 
-[Lecture 02:](./2-Directions-Directional_Curvature-and-Hessian.md) Directions, Directional Curvature and the Hessian: A View for Optimization
+The course develops optimization methods progressively from the geometry of derivatives and curvature to first- and second-order iterative optimization algorithms.
 
-[Lecture 03:](./3-taylor-approximation-for-optimization.md)  Taylor Approximation — From Derivatives to Optimization
+## Course Lectures
 
-[Lecture 04:](./gd-with-line-search.md)  Gradient Descent, Line Search, and Approximate Line-Search Methods  
-     |_______ [TD Notebook](./Notebooks/line_search_exercises.ipynb) (or  [Colab Link](https://colab.research.google.com/drive/1y-pICSl1bYS2rhVwazd0pW2rnlRLj5Vt)) on colab  with explained solution of exercises (TD) on gradien descent and line search  
-     
-[Lecture 05:](./5-lecture-newton-quasi-newton.md) Newton and Quasi-Newton Optimization Methods
-     |_______ [TD Newton Method](./Exercises/newton_exercises.md) Exercises on Newton method
+### Foundations
 
+**[Lecture 01 — Reminder: Derivative, Second Derivative, Gradient, and Hessian](./1-reminder-gradient-hassein.md)**
+
+Review of first- and second-order derivatives in one and several variables, with emphasis on the gradient and Hessian.
+
+**[Lecture 02 — Directions, Directional Curvature and the Hessian: A View for Optimization](./2-Directions-Directional_Curvature-and-Hessian.md)**
+
+Introduces directional derivatives and directional curvature and develops the geometric interpretation of the Hessian.
+
+**[Lecture 03 — Taylor Approximation: From Derivatives to Optimization](./3-taylor-approximation-for-optimization.md)**
+
+Develops first- and second-order Taylor models and connects local approximation to optimization algorithms.
+
+---
+
+### First-Order Optimization
+
+**[Lecture 04 — Gradient Descent, Line Search, and Approximate Line-Search Methods](./4-Gradient-Descent-with-line-search.md)**
+
+Introduces gradient descent as an iterative optimization method, the choice of search direction and step size, and line-search strategies.
+
+**Exercises and practical work**
+
+- [Gradient Descent and Line Search — TD Notebook](./Notebooks/line_search_exercises.ipynb)
+- [Open the notebook in Google Colab](https://colab.research.google.com/drive/1y-pICSl1bYS2rhVwazd0pW2rnlRLj5Vt)
+
+---
+
+### Second-Order Optimization
+
+**[Lecture 05 — Newton Optimization Methods](./5-lecture-newton.md)**
+
+Develops Newton's method from root finding to optimization, introduces the Hessian-based Newton direction, and studies how curvature corrects the gradient direction.
+
+**Exercises**
+
+- [Newton's Method — Exercises](./Exercises/newton_exercises.md)
+
+The exercises cover Newton for nonlinear systems, directional curvature and positive definiteness, gradient descent versus Newton, and conditions under which a Newton step corresponds to minimization.
+
+---
+
+**[Lecture 06 — Globalization of Newton's Method](./6-lecture-newton-globalization.md)**
+
+Studies why the pure Newton step can fail away from a minimizer and introduces strategies that make Newton's method more robust, including damped Newton, line search, and Hessian modification.
+
+**Exercises**
+
+- Newton Globalization — Exercises  
+  Damped Newton and Armijo line search, Hessian modification, and robust Newton combining Hessian modification with line search.
+
+---
+
+### Quasi-Newton Optimization
+
+**[Lecture 07 — Quasi-Newton Methods for Optimization](./7-lecture-quasi-newton.md)**
+
+Develops curvature approximation without explicitly computing the Hessian, beginning with the one-dimensional secant idea and extending it to multidimensional secant relations, Broyden updates, and BFGS.
