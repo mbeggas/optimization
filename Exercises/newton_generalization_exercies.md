@@ -1,4 +1,7 @@
-## Exercise 05 — Damped Newton and Armijo Line Search in 2D
+# Newton's Method Generalization — Exercises 
+
+
+## Exercise 01 — Damped Newton and Armijo Line Search in 2D
 
 **Aim:** Understand why the full Newton step can fail even when the Hessian is positive definite and the Newton direction is a descent direction, and how Armijo backtracking corrects the **step length** without changing the Newton direction.
 
@@ -260,7 +263,7 @@ What limitation of damped Newton does this reveal, and why does it motivate **He
 
 ![alt text](firgures/stepp-size-dumped-newton.png)
 
-## Exercise 06 — Hessian Modification in 2D
+## Exercise 02 — Hessian Modification in 2D
 
 **Aim:** Understand why ordinary Newton can fail far from the minimizer when the local Hessian is indefinite, and how Hessian modification repairs the local quadratic model and the search direction.
 
@@ -400,7 +403,7 @@ x_{k+1}=x_k+\alpha p_k.
 
 ---
 
-## Exercise 07 — Robust Newton: Hessian Modification + Line Search
+## Exercise 03 — Robust Newton: Hessian Modification + Line Search
 
 **Aim:** Understand why practical Newton methods may need two safeguards: Hessian modification to obtain a reliable descent direction, and line search to control the step length.
 
