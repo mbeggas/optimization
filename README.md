@@ -54,8 +54,8 @@ The exercises cover Newton for nonlinear systems, directional curvature and posi
 Studies why the pure Newton step can fail away from a minimizer and introduces strategies that make Newton's method more robust, including damped Newton, line search, and Hessian modification.
 
 **Exercises**
-
-- Newton Globalization — Exercises  
+- [Newton Globalization — Exercises](Exercises/newton_generalization_exercies.md)
+   
   Damped Newton and Armijo line search, Hessian modification, and robust Newton combining Hessian modification with line search.
 
 ---
