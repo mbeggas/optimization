@@ -1,4 +1,4 @@
-# Newton and Quasi-Newton Optimization Methods
+# Newton Optimization Methods
 
 
 

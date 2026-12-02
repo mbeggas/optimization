@@ -1,4 +1,4 @@
-# Part I — Globalization: making Newton reliable far from the solution
+# Generalization of Newton Method 
 
 ## 1. Why can the full Newton step fail?
 

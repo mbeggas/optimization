@@ -1,6 +1,6 @@
-# Part I — Quasi-Newton methods for optimization
+# Quasi-Newton methods for optimization
 
-## 1. Why avoid the Hessian?
+## 1. Why avoid the Hessian Computation?
 
 **Goal.** Motivate replacing the exact Hessian by a cheaper approximation.
 
