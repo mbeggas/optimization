@@ -30,6 +30,7 @@ Introduces gradient descent as an iterative optimization method, the choice of s
 
 **Exercises and practical work**
 
+- [Gradient Descent and Line Search — Exercises](./Exercises/line_search_exercises.md)
 - [Gradient Descent and Line Search — TD Notebook](./Notebooks/line_search_exercises.ipynb)
 - [Open the notebook in Google Colab](https://colab.research.google.com/drive/1y-pICSl1bYS2rhVwazd0pW2rnlRLj5Vt)
 
@@ -65,3 +66,15 @@ Studies why the pure Newton step can fail away from a minimizer and introduces s
 **[Lecture 07 — Quasi-Newton Methods for Optimization](./7-lecture-quasi-newton.md)**
 
 Develops curvature approximation without explicitly computing the Hessian, beginning with the one-dimensional secant idea and extending it to multidimensional secant relations, Broyden updates, and BFGS.
+
+---
+
+### Constrained Optimization and Trust Regions
+
+**[Lecture 08 — Constrained Optimization with Equality Constraints: Lagrange Multipliers](./8-lecture-lagrange-constrained.md)**
+
+**[Lecture 09 — KKT Conditions: Geometry First, Then Numerical Solution](./9-lecture-kkt-conditions.md)**
+
+**[Lecture 10 — Trust-Region Methods for Newton Optimization](./10-lecture-trust-region.md)**
+
+- [Lagrange, KKT and Trust Region — Exercises](./Exercises/lagrangian-kkt-trust-region-exercises.md)

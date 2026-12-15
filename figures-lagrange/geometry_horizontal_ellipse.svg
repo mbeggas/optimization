@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+  <rect width="100%" height="100%" fill="white"/>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#111}
+    .title{font-size:28px;font-weight:700}.lab{font-size:18px}.small{font-size:15px}
+    .axis{stroke:#111;stroke-width:2}.grid{stroke:#ddd;stroke-width:1}
+    .obj{stroke:#2563eb;stroke-width:2;fill:none}.con{stroke:#dc2626;stroke-width:3;fill:none}
+    .path{stroke:#7c3aed;stroke-width:3;fill:none}.pt{fill:#111}.vec{stroke-width:3}
+  </style>
+  <text x="450" y="38" text-anchor="middle" class="title">Horizontal level sets and an ellipse</text><line x1="100" y1="90" x2="100" y2="550" class="grid"/><line x1="216.66666666666669" y1="90" x2="216.66666666666669" y2="550" class="grid"/><line x1="333.33333333333337" y1="90" x2="333.33333333333337" y2="550" class="grid"/><line x1="450" y1="90" x2="450" y2="550" class="grid"/><line x1="566.6666666666667" y1="90" x2="566.6666666666667" y2="550" class="grid"/><line x1="683.3333333333334" y1="90" x2="683.3333333333334" y2="550" class="grid"/><line x1="800" y1="90" x2="800" y2="550" class="grid"/><line x1="80" y1="100" x2="820" y2="100" class="grid"/><line x1="80" y1="190" x2="820" y2="190" class="grid"/><line x1="80" y1="280" x2="820" y2="280" class="grid"/><line x1="80" y1="370" x2="820" y2="370" class="grid"/><line x1="80" y1="460" x2="820" y2="460" class="grid"/><line x1="80" y1="550" x2="820" y2="550" class="grid"/><line x1="80" y1="330" x2="830" y2="330" class="axis"/><line x1="430" y1="560" x2="430" y2="80" class="axis"/>
+  <text x="835" y="322" class="lab">x</text><text x="440" y="88" class="lab">y</text><ellipse cx="430" cy="330" rx="250" ry="140" class="con"/><line x1="120" y1="190" x2="760" y2="190" class="obj"/><line x1="120" y1="260" x2="760" y2="260" class="obj"/><line x1="120" y1="330" x2="760" y2="330" class="obj"/><line x1="120" y1="400" x2="760" y2="400" class="obj"/><line x1="120" y1="470" x2="760" y2="470" class="obj"/><circle cx="430" cy="470" r="7" class="pt"/><text x="445" y="495" class="lab" text-anchor="start">minimum</text><text x="450" y="590" class="lab" text-anchor="middle">f(x,y)=y,   x²/4+y²=1</text></svg>
