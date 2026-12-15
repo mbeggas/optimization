@@ -1,4 +1,4 @@
-# KKT Conditions:  inequality constraints
+# Constrained Optimization with Inequality Constraints: KKT Conditions
 
 ## 1. Reminder: Lagrange multipliers for equality constraints
 

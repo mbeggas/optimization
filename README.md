@@ -73,7 +73,7 @@ Develops curvature approximation without explicitly computing the Hessian, begin
 
 **[Lecture 08 — Constrained Optimization with Equality Constraints: Lagrange Multipliers](./8-lecture-lagrange-constrained.md)**
 
-**[Lecture 09 — KKT Conditions:  inequality constraint](./9-lecture-kkt-conditions.md)**
+**[Lecture 09 —  Constrained Optimization with Inequality Constraints](./9-lecture-kkt-conditions.md)**
 
 **[Lecture 10 — Trust-Region Methods for Newton Optimization](./10-lecture-trust-region.md)**
 
