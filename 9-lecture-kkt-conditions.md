@@ -1,4 +1,4 @@
-# KKT Conditions: Geometry First, Then Numerical Solution
+# KKT Conditions:  inequality constraints
 
 ## 1. Reminder: Lagrange multipliers for equality constraints
 
