@@ -1,0 +1,941 @@
+# KKT Conditions: Geometry First, Then Numerical Solution
+
+## 1. Reminder: Lagrange multipliers for equality constraints
+
+In the previous lecture, we studied
+
+```math
+\min_x f(x)
+\qquad
+\text{subject to}
+\qquad
+g(x)=0.
+```
+
+At a constrained optimum,
+
+```math
+\boxed{
+\nabla f(x^*)+\lambda \nabla g(x^*)=0.
+}
+```
+
+Geometrically, the objective level set is tangent to the constraint boundary.
+
+---
+
+## 2. What changes for an inequality constraint?
+
+Now consider
+
+```math
+\min_x f(x)
+\qquad
+\text{subject to}
+\qquad
+g(x)\le 0.
+```
+
+The difference is geometric:
+
+- $g(x)=0$ is the boundary,
+- $g(x)\le0$ is the entire feasible region.
+
+Therefore the solution can be either inside the feasible region or on the boundary.
+
+---
+
+## 3. Case 1: inactive constraint
+
+Consider
+
+```math
+f(x,y)=x^2+y^2
+```
+
+subject to
+
+```math
+x^2+y^2-1\le0.
+```
+
+The unconstrained minimum is $(0,0)$, which is already feasible. Therefore the constrained minimum is still
+
+```math
+x^*=(0,0).
+```
+
+The constraint is **inactive**, so
+
+```math
+\lambda=0.
+```
+
+Stationarity reduces to
+
+```math
+\nabla f(x^*)=0.
+```
+
+![Inactive single constraint](figures-kkt/01_inactive_single_constraint.svg)
+
+---
+
+## 4. Case 2: active constraint
+
+Now consider
+
+```math
+f(x,y)=(x-2)^2+y^2
+```
+
+subject to
+
+```math
+x^2+y^2-1\le0.
+```
+
+The unconstrained minimum is $(2,0)$, outside the feasible region. Therefore the constrained minimum is pushed to the boundary:
+
+```math
+g(x^*)=0.
+```
+
+At that point the inequality behaves locally like an equality constraint, so
+
+```math
+\boxed{
+\nabla f(x^*)+\lambda\nabla g(x^*)=0.
+}
+```
+
+Here,
+
+```math
+x^*=(1,0).
+```
+
+![Active single constraint](figures-kkt/02_active_single_constraint.svg)
+
+---
+
+## 5. KKT conditions for one inequality constraint
+
+For
+
+```math
+\min_x f(x)
+\qquad
+\text{subject to}
+\qquad
+g(x)\le0,
+```
+
+the KKT conditions are
+
+### Stationarity
+
+```math
+\boxed{
+\nabla f(x^*)+\lambda\nabla g(x^*)=0
+}
+```
+
+### Primal feasibility
+
+```math
+\boxed{
+g(x^*)\le0
+}
+```
+
+### Dual feasibility
+
+```math
+\boxed{
+\lambda\ge0
+}
+```
+
+### Complementary slackness
+
+```math
+\boxed{
+\lambda g(x^*)=0.
+}
+```
+
+Complementary slackness encodes the two cases:
+
+```math
+g(x^*)<0 \Rightarrow \lambda=0,
+```
+
+while
+
+```math
+\lambda>0 \Rightarrow g(x^*)=0.
+```
+
+---
+
+## 6. Why is $\lambda\ge0$?
+
+For $g(x)\le0$, the gradient $\nabla g(x)$ points toward increasing $g$, hence toward the infeasible side.
+
+At an active optimum, the direction of decrease $-\nabla f$ is blocked by the boundary, so
+
+```math
+-\nabla f=\lambda\nabla g
+```
+
+with
+
+```math
+\boxed{\lambda\ge0.}
+```
+
+---
+
+## 7. Several inequality constraints
+
+Now consider
+
+```math
+g_1(x)\le0,
+\qquad
+g_2(x)\le0.
+```
+
+At the solution there can be no active constraints, one active constraint, or several active constraints.
+
+Only active constraints contribute to stationarity.
+
+---
+
+## 8. Main two-constraint example
+
+Consider
+
+```math
+\min_{x,y}(x-2)^2+(y-2)^2
+```
+
+subject to
+
+```math
+g_1(x,y)=x-1\le0,
+\qquad
+g_2(x,y)=y-1\le0.
+```
+
+The feasible region is
+
+```math
+x\le1,\qquad y\le1.
+```
+
+The unconstrained minimum $(2,2)$ is outside the feasible region. The constrained optimum is
+
+```math
+\boxed{x^*=(1,1).}
+```
+
+![Two-constraint feasible region](figures-kkt/03_two_constraints_region.svg)
+
+---
+
+## 9. Algebraic KKT solution of the two-constraint example
+
+Define
+
+```math
+L(x,y,\lambda_1,\lambda_2)
+=
+(x-2)^2+(y-2)^2+\lambda_1(x-1)+\lambda_2(y-1).
+```
+
+Stationarity gives
+
+```math
+2(x-2)+\lambda_1=0,
+```
+
+```math
+2(y-2)+\lambda_2=0.
+```
+
+Complementary slackness gives
+
+```math
+\lambda_1(x-1)=0,
+\qquad
+\lambda_2(y-1)=0.
+```
+
+Suppose $g_1$ is inactive. Then
+
+```math
+x<1 \Rightarrow \lambda_1=0.
+```
+
+Stationarity would give $x=2$, which is infeasible. Therefore $g_1$ must be active:
+
+```math
+x=1.
+```
+
+Similarly,
+
+```math
+y=1.
+```
+
+Then
+
+```math
+2(1-2)+\lambda_1=0
+\Rightarrow
+\lambda_1=2,
+```
+
+and
+
+```math
+2(1-2)+\lambda_2=0
+\Rightarrow
+\lambda_2=2.
+```
+
+Hence
+
+```math
+\boxed{
+x^*=(1,1),
+\qquad
+\lambda_1=2,
+\qquad
+\lambda_2=2.
+}
+```
+
+---
+
+## 10. Geometry of the cone of active normals
+
+At $(1,1)$,
+
+```math
+\nabla g_1=
+\begin{pmatrix}
+1\\
+0
+\end{pmatrix},
+\qquad
+\nabla g_2=
+\begin{pmatrix}
+0\\
+1
+\end{pmatrix}.
+```
+
+Also,
+
+```math
+\nabla f(1,1)
+=
+\begin{pmatrix}
+-2\\
+-2
+\end{pmatrix},
+```
+
+so
+
+```math
+-\nabla f(1,1)
+=
+\begin{pmatrix}
+2\\
+2
+\end{pmatrix}.
+```
+
+And
+
+```math
+\begin{pmatrix}
+2\\
+2
+\end{pmatrix}
+=
+2
+\begin{pmatrix}
+1\\
+0
+\end{pmatrix}
++
+2
+\begin{pmatrix}
+0\\
+1
+\end{pmatrix}.
+```
+
+Thus
+
+```math
+\boxed{
+-\nabla f(x^*)
+=
+\lambda_1\nabla g_1(x^*)+\lambda_2\nabla g_2(x^*).
+}
+```
+
+All nonnegative combinations
+
+```math
+\lambda_1\nabla g_1+\lambda_2\nabla g_2,
+\qquad
+\lambda_1,\lambda_2\ge0,
+```
+
+fill the wedge between the two active normals. That wedge is the **cone generated by the active normals**.
+
+![Cone generated by active normals](figures-kkt/04_cone_of_active_normals.svg)
+
+---
+
+## 11. One active constraint versus two active constraints
+
+If only one constraint is active,
+
+```math
+-\nabla f=\lambda_1\nabla g_1.
+```
+
+Geometrically, the cone is only one ray.
+
+![One active constraint](figures-kkt/05_one_active_constraint.svg)
+
+If two constraints are active,
+
+```math
+-\nabla f
+=
+\lambda_1\nabla g_1+\lambda_2\nabla g_2.
+```
+
+The cone becomes a wedge.
+
+---
+
+## 12. Compare 0, 1, and 2 active constraints
+
+- 0 active constraints: normal cone $=\{0\}$.
+- 1 active constraint: one outward normal ray.
+- 2 active constraints: a wedge generated by two active normals.
+
+![Compare 0, 1, 2 active constraints](figures-kkt/06_compare_0_1_2_active_constraints.svg)
+
+---
+
+## 13. General KKT conditions for many constraints
+
+Consider
+
+```math
+\min_x f(x)
+```
+
+subject to
+
+```math
+g_i(x)\le0,\qquad i=1,\dots,m.
+```
+
+The KKT conditions are
+
+### Stationarity
+
+```math
+\boxed{
+\nabla f(x^*)+\sum_{i=1}^{m}\lambda_i\nabla g_i(x^*)=0
+}
+```
+
+### Primal feasibility
+
+```math
+\boxed{
+g_i(x^*)\le0
+}
+```
+
+### Dual feasibility
+
+```math
+\boxed{
+\lambda_i\ge0
+}
+```
+
+### Complementary slackness
+
+```math
+\boxed{
+\lambda_i g_i(x^*)=0.
+}
+```
+
+Interpretation:
+
+- inactive constraint:
+  ```math
+  g_i(x^*)<0 \Rightarrow \lambda_i=0;
+  ```
+
+- active constraint:
+  ```math
+  g_i(x^*)=0;
+  ```
+
+- several active constraints: their outward normals combine to balance $-\nabla f$.
+
+Equivalently,
+
+```math
+\boxed{
+-\nabla f(x^*)
+\in
+\mathrm{cone}
+\left\{
+\nabla g_i(x^*):i\in\mathcal A(x^*)
+\right\}.
+}
+```
+
+---
+
+# Numerical solution of the multi-constraint KKT problem
+
+## 14. Iterative method I: projected gradient descent
+
+A direct extension of gradient descent is
+
+```math
+\tilde x_{k+1}=x_k-\alpha_k\nabla f(x_k).
+```
+
+The tentative point may violate one or more constraints. Therefore project back onto the feasible region
+
+```math
+\mathcal F=\{x:g_i(x)\le0,\ i=1,\dots,m\}.
+```
+
+The iteration is
+
+```math
+\boxed{
+x_{k+1}
+=
+\Pi_{\mathcal F}\left(x_k-\alpha_k\nabla f(x_k)\right).
+}
+```
+
+For our example,
+
+```math
+\mathcal F=\{(x,y):x\le1,\ y\le1\}.
+```
+
+The projection is
+
+```math
+\boxed{
+\Pi_{\mathcal F}(x,y)=(\min(x,1),\min(y,1)).
+}
+```
+
+![Projected gradient descent](figures-kkt/07_projected_gradient_multi_constraint.svg)
+
+Projected GD is geometrically intuitive:
+
+1. move in the unconstrained descent direction;
+2. enforce feasibility by projection.
+
+For complicated nonlinear constraints, however, computing the projection itself may be difficult.
+
+---
+
+## 15. Iterative method II: primal-dual gradient method
+
+The Lagrangian for many constraints is
+
+```math
+\boxed{
+L(x,\lambda)
+=
+f(x)+\sum_{i=1}^{m}\lambda_i g_i(x).
+}
+```
+
+Update the primal variable $x$ by descent:
+
+```math
+\boxed{
+x_{k+1}
+=
+x_k-\alpha_k
+\left[
+\nabla f(x_k)+\sum_{i=1}^{m}\lambda_{i,k}\nabla g_i(x_k)
+\right].
+}
+```
+
+Update the multipliers by ascent together with projection onto the nonnegative orthant:
+
+```math
+\boxed{
+\lambda_{i,k+1}
+=
+\max\left(0,\lambda_{i,k}+\beta_k g_i(x_k)\right).
+}
+```
+
+If
+
+```math
+g_i(x_k)>0,
+```
+
+constraint $i$ is violated, so $\lambda_i$ increases. The next primal step then contains a stronger correction in the direction $\nabla g_i$.
+
+If
+
+```math
+g_i(x_k)<0,
+```
+
+the constraint is inactive and the multiplier tends to decrease toward zero.
+
+So the algorithm progressively discovers which constraints matter.
+
+---
+
+## 16. Primal-dual method for the two-constraint example
+
+Recall
+
+```math
+f(x,y)=(x-2)^2+(y-2)^2,
+```
+
+```math
+g_1=x-1,
+\qquad
+g_2=y-1.
+```
+
+We have
+
+```math
+\nabla f
+=
+\begin{pmatrix}
+2(x-2)\\
+2(y-2)
+\end{pmatrix},
+```
+
+```math
+\nabla g_1=
+\begin{pmatrix}
+1\\
+0
+\end{pmatrix},
+\qquad
+\nabla g_2=
+\begin{pmatrix}
+0\\
+1
+\end{pmatrix}.
+```
+
+The primal updates become
+
+```math
+\boxed{
+x_{k+1}
+=
+x_k-\alpha\left[2(x_k-2)+\lambda_{1,k}\right]
+}
+```
+
+and
+
+```math
+\boxed{
+y_{k+1}
+=
+y_k-\alpha\left[2(y_k-2)+\lambda_{2,k}\right].
+}
+```
+
+The multiplier updates are
+
+```math
+\boxed{
+\lambda_{1,k+1}
+=
+\max\left(0,\lambda_{1,k}+\beta(x_k-1)\right)
+}
+```
+
+and
+
+```math
+\boxed{
+\lambda_{2,k+1}
+=
+\max\left(0,\lambda_{2,k}+\beta(y_k-1)\right).
+}
+```
+
+At convergence,
+
+```math
+x^*=1,\qquad y^*=1,
+```
+
+and
+
+```math
+\lambda_1^*=2,\qquad \lambda_2^*=2.
+```
+
+![Primal-dual convergence](figures-kkt/08_primal_dual_convergence.svg)
+
+---
+
+## 17. Multipliers dynamically build the normal-cone correction
+
+At the beginning, the multipliers may be small or zero. Then the update is dominated by $-\nabla f$.
+
+If the iterate violates a constraint,
+
+```math
+g_i(x_k)>0,
+```
+
+the corresponding multiplier increases. Therefore the normal correction
+
+```math
+\sum_i\lambda_i\nabla g_i
+```
+
+becomes stronger.
+
+At convergence,
+
+```math
+\boxed{
+-\nabla f(x^*)
+=
+\sum_i\lambda_i^*\nabla g_i(x^*).
+}
+```
+
+So the iterative method is dynamically constructing the vector in the normal cone that balances the objective gradient.
+
+![Multiplier evolution](figures-kkt/09_multiplier_evolution.svg)
+
+---
+
+## 18. Iterative method III: Newton with an active set
+
+For equality constraints, Newton solves
+
+```math
+\begin{pmatrix}
+\nabla_xL\\
+g
+\end{pmatrix}
+=0.
+```
+
+For inequalities, the difficulty is that we do not know in advance which constraints will be active.
+
+A natural strategy is:
+
+1. choose a candidate active set;
+2. treat active constraints as equalities;
+3. solve the resulting Lagrange system;
+4. update the active set.
+
+Suppose the active set is
+
+```math
+\mathcal A=\{1,2\}.
+```
+
+Then solve
+
+```math
+\begin{cases}
+\nabla f+\lambda_1\nabla g_1+\lambda_2\nabla g_2=0,\\
+g_1=0,\\
+g_2=0.
+\end{cases}
+```
+
+Newton linearizes this system:
+
+```math
+\boxed{
+\begin{pmatrix}
+\nabla^2_{xx}L & \nabla g_1 & \nabla g_2\\
+\nabla g_1^T & 0 & 0\\
+\nabla g_2^T & 0 & 0
+\end{pmatrix}
+\begin{pmatrix}
+\Delta x\\
+\Delta\lambda_1\\
+\Delta\lambda_2
+\end{pmatrix}
+=
+-
+\begin{pmatrix}
+\nabla_xL\\
+g_1\\
+g_2
+\end{pmatrix}.
+}
+```
+
+Then
+
+```math
+x_{k+1}=x_k+\Delta x,
+\qquad
+\lambda_{i,k+1}=\lambda_{i,k}+\Delta\lambda_i.
+```
+
+If the assumed active set is inconsistent, it is modified.
+
+This is the basic idea behind **active-set methods**.
+
+---
+
+## 19. Why active-set methods follow naturally from KKT
+
+KKT tells us
+
+```math
+g_i(x^*)<0
+\Rightarrow
+\lambda_i=0.
+```
+
+Therefore inactive constraints disappear from stationarity. Only active constraints remain:
+
+```math
+\boxed{
+\nabla f+\sum_{i\in\mathcal A}\lambda_i\nabla g_i=0.
+}
+```
+
+So an active-set algorithm is essentially trying to determine
+
+```math
+\boxed{
+\mathcal A(x^*)
+}
+```
+
+while simultaneously solving the optimization problem.
+
+---
+
+## 20. Brief outlook: interior-point methods
+
+Another approach is to remain strictly inside the feasible region:
+
+```math
+g_i(x)<0.
+```
+
+A barrier term such as
+
+```math
+-\mu\sum_i\log(-g_i(x))
+```
+
+penalizes approaching the boundary.
+
+As
+
+```math
+\mu\to0,
+```
+
+the solution approaches the KKT point.
+
+Interior-point methods are one of the main modern approaches for solving large constrained optimization problems, but their full derivation is beyond the scope of this lecture.
+
+---
+
+# 21. Final synthesis
+
+The progression is
+
+```math
+\boxed{
+\text{Lagrange}
+\rightarrow
+\text{inequality region}
+\rightarrow
+\text{inactive / active}
+\rightarrow
+\text{KKT}
+}
+```
+
+then
+
+```math
+\boxed{
+\text{several active constraints}
+\rightarrow
+\text{normal cone}
+}
+```
+
+and finally
+
+```math
+\boxed{
+\text{KKT system}
+\rightarrow
+\text{projected GD}
+\rightarrow
+\text{primal-dual GD}
+\rightarrow
+\text{active-set Newton}.
+}
+```
+
+The central geometric idea remains
+
+```math
+\boxed{
+-\nabla f(x^*)
+=
+\sum_{i\in\mathcal A}
+\lambda_i\nabla g_i(x^*),
+\qquad
+\lambda_i\ge0.
+}
+```
+
+The active normals generate a cone, and the optimization algorithm must find both the optimal point $x^*$ and the combination of active normals that balances the objective gradient.

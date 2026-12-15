@@ -13,5 +13,13 @@
 [Lecture 05:](./5-lecture-newton-quasi-newton.md) Newton and Quasi-Newton Optimization Methods  
      |_______ [TD Newton Method](./Exercises/newton_exercises.md) Exercises on Newton method
 
+
+[Lecture 08:](./8-lecture-lagrange-constrained.md) Constrained Optimization with Equality Constraints: Lagrange Multipliers
+
+[Lecture 09:](./9-lecture-kkt-conditions.md) KKT Conditions: Geometry First, Then Numerical Solution
+
+[Lecture 10:](./10-lecture-trust-region.md) Trust-Region Methods for Newton Optimization  
+     |_______ [TD Lagrange, KKT and Trust Region](./Exercises/lagrangian-kkt-trust-region-exercises.md)
+
 ---
 ---
