@@ -12,15 +12,15 @@
 
 Consider the nonlinear system
 
-$$
+```math
 F(x,y)=\begin{pmatrix}x^2+y^2-4\\\\xy-1\end{pmatrix}=\begin{pmatrix}0\\\\0\end{pmatrix}.
-$$
+```
 
 Starting from
 
-$$
+```math
 \mathbf{x}_0=\begin{pmatrix}2\\\\0.8\end{pmatrix},
-$$
+```
 
 answer the following questions.
 
@@ -35,23 +35,23 @@ answer the following questions.
 ---
 
 
-## Exercise 02 — Directional Curvature, Positive Definiteness, and Newton's Method (5 points)
+## Exercise 02 — Directional Curvature, Positive Definiteness, and Newton's Method
 
 **Aim:** Understand positive definiteness through the curvature of a function in different directions, then explain how the Hessian transforms the gradient and how Newton's method corrects this transformation.
 
 Consider the quadratic objective
 
-$$
+```math
 f(\mathbf{x})=\frac12\mathbf{x}^TA\mathbf{x},
 \qquad
 A=\begin{pmatrix}5&4\\\\4&5\end{pmatrix},
-$$
+```
 
 with starting point
 
-$$
+```math
 \mathbf{x}_0=\begin{pmatrix}1\\\\0\end{pmatrix}.
-$$
+```
 
 ### Part A — Directional curvature and positive definiteness
 
@@ -59,15 +59,15 @@ $$
 
 2. Consider an arbitrary nonzero direction $d=(a,b)^T$ and the one-dimensional restriction
 
-$$
+```math
 \phi(t)=f(\mathbf{x}+td).
-$$
+```
 
-   Show that
+Show that
 
-$$
+```math
 \phi''(0)=d^TAd.
-$$
+```
 
    Explain the geometric meaning of this quantity.
 
@@ -96,28 +96,24 @@ $$
 **Conceptual question:** Does $A^{-1}$ merely rotate the gradient? Explain its action on the gradient components along the eigenvectors and how this corrects the curvature-dependent distortion.
 
 
-## Exercise 03 — Why Gradient Descent Zigzags but Newton Does Not (5 points)
+### Exercise 03 — Why Gradient Descent Zigzags but Newton Does Not
 
-**Aim:** Connect Hessian eigenvalues to the convergence behavior of gradient descent.
+Consider the quadratic function
 
-Consider
-
-$$
+```math
 f(x,y)=\frac12(20x^2+2y^2),
-$$
+```
 
-with starting point $\mathbf{x}_0=(1,1)^T$. Use gradient descent with constant learning rate $\alpha=0.09$.
+with $x_0=(1,1)^T$. Gradient descent uses a constant learning rate $\alpha=0.09$.
 
-1. Compute the gradient and Hessian. Write the gradient descent update in matrix form.
-2. Find the eigenvalues and eigenvectors of the Hessian. Identify the stiff and soft directions.
-3. Derive a recurrence for each coordinate, and write $x_k$ and $y_k$ explicitly as functions of $k$.
-4. Calculate the first four iterations $\mathbf{x}_1,\mathbf{x}_2,\mathbf{x}_3,\mathbf{x}_4$.
-5. Explain why the high-curvature component alternates in sign while the low-curvature component decreases slowly.
-6. Derive the interval of constant learning rates for which gradient descent converges from every starting point.
-7. Find the constant learning rate minimizing the worst-case error contraction factor. Compute that factor for this objective.
-8. Compute one full Newton step from $\mathbf{x}_0$ and compare it with gradient descent.
+**1.&#x20;**&#x43;ompute the gradient and Hessian. Identify the principal curvature directions and their corresponding eigenvalues.
 
-**Conceptual question:** Why can a single scalar learning rate generally not eliminate both error components in one iteration, whereas Newton can?
+**2. Derive the gradient descent recurrence for each coordinate. Express $x_k$ and $y_k$ in terms of $k$, and calculate the first four iterations. Explain the oscillation of one component and the slow convergence of the other.**
+
+**3.&#x20;**&#x44;etermine the interval of constant learning rates ensuring convergence from any starting point. Find the learning rate that minimizes the worst-case error contraction factor and calculate this factor.
+
+**4.  Compute one full Newton step from $x_0$. Explain why Newton reaches the minimizer immediately, whereas gradient descent with a single scalar learning rate generally cannot eliminate both error components simultaneously.**
+
 
 ---
 
@@ -127,14 +123,14 @@ with starting point $\mathbf{x}_0=(1,1)^T$. Use gradient descent with constant l
 
 Consider
 
-$$
+```math
 \begin{aligned}
 f_1(x,y)&=x^2+y^2,\\\\
 f_2(x,y)&=-x^2-y^2,\\\\
 f_3(x,y)&=x^2-y^2,\\\\
 f_4(x,y)&=x^2+y^4.
 \end{aligned}
-$$
+```
 
 1. Find all stationary points of the four functions.
 2. Compute the Hessian at each stationary point.
