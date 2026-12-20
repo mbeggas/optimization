@@ -404,7 +404,7 @@ $$
 The displacement is
 
 $$
-d=\begin{pmatrix}h\\k\end{pmatrix}.
+d=\begin{pmatrix}h\\\\k\end{pmatrix}.
 $$
 
 The exact change in the function is
@@ -1009,9 +1009,9 @@ These models lead naturally to optimization methods:
 - **Gradient descent** uses the gradient to choose a descent direction.
 - **Line search** chooses a step length along a selected direction.
 - **Newton's method** uses the quadratic model and, when the Hessian is invertible, obtains a step by solving
-  $$
-  H_f(x)d=-\nabla f(x).
-  $$
+$$
+H_f(x)d=-\nabla f(x).
+$$
 
 The central principle is that optimization methods use local information about the objective function to choose useful displacements.
 
